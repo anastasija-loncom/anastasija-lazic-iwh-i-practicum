@@ -1,0 +1,28 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title= title
+    link(rel="stylesheet" href="/css/style.css")
+  body
+    main.container
+      a.button(href="/update-cobj") Add to this table
+      h1 My Plants
+      if error
+        p.error= error
+      if records && records.length
+        table
+          thead
+            tr
+              th Name
+              th Species
+              th Water every (days)
+          tbody
+            each record in records
+              tr
+                td= record.properties.name
+                td= record.properties.species
+                td= record.properties.watering_days
+      else if !error
+        p No records yet. Use "Add to this table" to create one.

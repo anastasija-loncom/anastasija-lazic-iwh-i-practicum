@@ -1,0 +1,23 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title= title
+    link(rel="stylesheet" href="/css/style.css")
+  body
+    main.container
+      h1 Update Custom Object Form
+      p
+        a(href="/") Return to the homepage
+      if error
+        p.error= error
+      - var v = values || {}
+      form(method="POST" action="/update-cobj")
+        label(for="name") Name
+        input#name(type="text" name="name" required value=v.name)
+        label(for="species") Species
+        input#species(type="text" name="species" required value=v.species)
+        label(for="watering_days") Water every (days)
+        input#watering_days(type="number" name="watering_days" min="1" required value=v.watering_days)
+        button(type="submit") Create record

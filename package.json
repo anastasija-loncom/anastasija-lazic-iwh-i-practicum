@@ -4,7 +4,8 @@
     "description": "",
     "main": "index.js",
     "scripts": {
-        "start": "node index.js"
+        "start": "node index.js",
+        "setup-object": "node scripts/setup-custom-object.js"
     },
     "author": "HubSpot Academy learner",
     "license": "ISC",
